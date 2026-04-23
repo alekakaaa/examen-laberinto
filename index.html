@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laberinto de Luz - Alejandrina</title>
+    <style>
+        /* Estilos generales y fondo negro */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            transition: background-color 0.5s ease; /* Transición suave al ganar */
+        }
+
+        /* Tu nombre en el encabezado */
+        header {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Efecto de oscuridad y linterna */
+        #oscuridad {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* Gradiente radial que simula la linterna */
+            background: radial-gradient(circle 120px at var(--x) var(--y), transparent 0%, black 100%);
+            pointer-events: none; /* Permite que el clic pase a través de la oscuridad */
+            z-index: 5;
+        }
+
+        /* Estilos del tesoro */
+        #tesoro {
+            position: absolute;
+            width: 100px;
+            cursor: pointer;
+            z-index: 1;
+            transition: transform 0.2s;
+        }
+
+        #tesoro:hover {
+            transform: scale(1.1);
+        }
+
+        /* Mensaje de victoria (Oculto por defecto) */
+        #victoria {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: black;
+            z-index: 20;
+        }
+
+        #victoria h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        #victoria img {
+            max-width: 300px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2 id="texto-header">Desarrolladora: Alejandrina Keykely Macias Vazquez</h2>
+    </header>
+
+    <div id="oscuridad" style="--x: 50vw; --y: 50vh;"></div>
+
+    <img id="tesoro" src="tesoro.png" alt="Tesoro Oculto">
+
+    <div id="victoria">
+        <h1>¡Nivel Hacker Superado!</h1>
+        <img src="https://media.giphy.com/media/3o7TKSjRrfIPjeiVyM/giphy.gif" alt="Celebración">
+    </div>
+
+    <script>
+        const oscuridad = document.getElementById('oscuridad');
+        const tesoro = document.getElementById('tesoro');
+        const victoria = document.getElementById('victoria');
+        const textoHeader = document.getElementById('texto-header');
+
+        // 1. Lógica del Juego: Esconder el tesoro en posición aleatoria
+        function colocarTesoro() {
+            // Aseguramos que no se salga de los márgenes de la pantalla
+            const maxX = window.innerWidth - 120;
+            const maxY = window.innerHeight - 120;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            tesoro.style.left = randomX + 'px';
+            tesoro.style.top = randomY + 'px';
+        }
+
+        // Llamamos a la función al cargar
+        colocarTesoro();
+
+        // 2. Efecto Linterna: Actualizar variables CSS con la posición del mouse
+        document.addEventListener('mousemove', (e) => {
+            oscuridad.style.setProperty('--x', e.clientX + 'px');
+            oscuridad.style.setProperty('--y', e.clientY + 'px');
+        });
+
+        // 3. Feedback: Evento al hacer clic en el tesoro
+        tesoro.addEventListener('click', () => {
+            // Iluminar la pantalla (fondo blanco)
+            document.body.style.backgroundColor = "white";
+            
+            // Quitar la oscuridad y esconder la imagen del tesoro
+            oscuridad.style.display = "none";
+            tesoro.style.display = "none";
+            
+            // Cambiar el color de tu nombre para que se vea en el fondo blanco
+            textoHeader.style.color = "black";
+            
+            // Mostrar mensaje de victoria y GIF
+            victoria.style.display = "block";
+        });
+    </script>
+</body>
+</html>
